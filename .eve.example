@@ -1,0 +1,7 @@
+DB_TYPE=sqlite
+OPENAI_API_KEY=sk-...
+MYSQL_HOST=localhost
+MYSQL_USER=root
+MYSQL_PASSWORD=
+MYSQL_DATABASE=ai_code_bot
+MONGO_URI=mongodb://localhost:27017/

@@ -1,0 +1,44 @@
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets & Config
+.env
+.env.local
+.env.production
+*.key
+*.pem
+
+# Databases (SQLite/Mongo dump files)
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bson
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Streamlit (if auto-generated)
+.streamlit/config.toml
+*.log
+EOF
