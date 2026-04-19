@@ -12,11 +12,11 @@ class MongoDBAdapter(BaseDatabaseAdapter):
     def connect(self): return self.client
 
     def init_schema(self):
-        self.db.create_collection("users", check_exists=False)
+        for col in ["users", "chats", "settings"]:
+            if col not in self.db.list_collection_names():
+                self.db.create_collection(col)
         self.db.users.create_index("username", unique=True)
-        self.db.create_collection("chats", check_exists=False)
         self.db.chats.create_index("user_id")
-        self.db.create_collection("settings", check_exists=False)
         self.db.settings.create_index("user_id", unique=True)
 
     def create_user(self, username, email, password_hash):

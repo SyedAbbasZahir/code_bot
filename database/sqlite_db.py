@@ -21,7 +21,8 @@ class SQLiteAdapter(BaseDatabaseAdapter):
     def create_user(self, username, email, password_hash):
         uid = str(uuid.uuid4())
         with self.connect() as conn:
-            conn.execute("INSERT INTO users VALUES (?, ?, ?, ?)", (uid, username, email, password_hash))
+            conn.execute("INSERT INTO users (id, username, email, password_hash) VALUES (?, ?, ?, ?)", 
+             (uid, username, email, password_hash))
         return uid
 
     def get_user(self, username):
@@ -32,7 +33,7 @@ class SQLiteAdapter(BaseDatabaseAdapter):
     def save_chat(self, user_id, mode, user_msg, ai_res):
         cid = str(uuid.uuid4())
         with self.connect() as conn:
-            conn.execute("INSERT INTO chats VALUES (?, ?, ?, ?, ?)", (cid, user_id, mode, user_msg, ai_res))
+            conn.execute("INSERT INTO chats (id, user_id, mode, user_message, ai_response) VALUES (?, ?, ?, ?, ?)", (cid, user_id, mode, user_msg, ai_res))
         return cid
 
     def get_chats(self, user_id, mode=None, keyword=None, date_from=None):
@@ -50,7 +51,7 @@ class SQLiteAdapter(BaseDatabaseAdapter):
                 params.append(date_from)
             sql += " ORDER BY timestamp DESC"
             rows = conn.execute(sql, params).fetchall()
-            return [dict(zip(["id","mode","user_msg","ai_res","timestamp"], r)) for r in rows]
+            return [dict(zip(["id","mode","user_message","ai_response","timestamp"], r)) for r in rows]
 
     def delete_chat(self, user_id, chat_id):
         with self.connect() as conn:

@@ -22,7 +22,8 @@ class MySQLAdapter(BaseDatabaseAdapter):
     def create_user(self, username, email, password_hash):
         uid = str(uuid.uuid4())
         with self.connect() as conn:
-            conn.execute("INSERT INTO users VALUES (%s, %s, %s, %s)", (uid, username, email, password_hash))
+            c = conn.cursor()
+            c.execute("INSERT INTO users (id, username, email, password_hash) VALUES (%s, %s, %s, %s)", (uid, username, email, password_hash))
             conn.commit()
         return uid
 
@@ -35,7 +36,8 @@ class MySQLAdapter(BaseDatabaseAdapter):
     def save_chat(self, user_id, mode, user_msg, ai_res):
         cid = str(uuid.uuid4())
         with self.connect() as conn:
-            conn.execute("INSERT INTO chats VALUES (%s,%s,%s,%s,%s)", (cid, user_id, mode, user_msg, ai_res))
+            c = conn.cursor()
+            c.execute("INSERT INTO chats (id, user_id, mode, user_message, ai_response) VALUES (%s,%s,%s,%s,%s)", (cid, user_id, mode, user_msg, ai_res))
             conn.commit()
         return cid
 
@@ -67,6 +69,7 @@ class MySQLAdapter(BaseDatabaseAdapter):
 
     def update_settings(self, user_id, db_pref, theme, api_key):
         with self.connect() as conn:
-            conn.execute("INSERT INTO settings VALUES (%s,%s,%s,%s) ON DUPLICATE KEY UPDATE preferred_db=%s, theme=%s, api_key=%s",
+            c = conn.cursor()
+            c.execute("INSERT INTO settings VALUES (%s,%s,%s,%s) ON DUPLICATE KEY UPDATE preferred_db=%s, theme=%s, api_key=%s",
                          (user_id, db_pref, theme, api_key, db_pref, theme, api_key))
             conn.commit()

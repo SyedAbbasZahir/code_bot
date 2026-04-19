@@ -40,6 +40,7 @@ else:
         tab_action = st.radio("Action", ["Login", "Register"])
         usr = st.text_input("Username", key="login_usr")
         pwd = st.text_input("Password", type="password", key="login_pwd")
+        email = st.text_input("Email (required for Register)", key="login_email")
         submitted = st.form_submit_button("Submit")
         if submitted:
             if tab_action == "Login":
@@ -51,13 +52,14 @@ else:
                 else:
                     st.error(msg)
             else:
-                email = st.text_input("Email", key="login_email")
                 if email:
                     ok, uid = auth_mgr.register(usr, email, pwd)
                     if ok:
                         st.success("Registered. Please login.")
                     else:
                         st.error(uid)
+                else:
+                    st.error("Email is required for registration.")
     if st.sidebar.button("Continue as Guest"):
         st.session_state.user = auth_mgr.ensure_guest()
         st.session_state.authenticated = False

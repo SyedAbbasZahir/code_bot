@@ -2,7 +2,7 @@ import hashlib, os, uuid
 from config import DB_TYPE
 from database.factory import get_db_adapter
 
-def hash_password(password: str) -> tuple:
+def hash_password(password: str) -> str:
     salt = os.urandom(16)
     pw_hash = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)
     return salt.hex() + ":" + pw_hash.hex()
